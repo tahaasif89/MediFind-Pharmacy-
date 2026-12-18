@@ -1,0 +1,21 @@
+{% extends "_admin.html" %}
+{% block title %}Price Alerts{% endblock %}
+{% block admin_title %}⚠️ AI Overcharge Alerts (latest 50){% endblock %}
+{% block admin_content %}
+<table class="tbl">
+  <tr><th>Medicine</th><th>Pharmacy</th><th>City</th><th>Selling price</th><th>Expected</th><th>Extra %</th><th>Detected at</th></tr>
+  {% for a, m, p in alerts %}
+  <tr>
+    <td><b>{{ m.brand_name }}</b><br><span class="muted small">{{ m.generic_name }}</span></td>
+    <td>{{ p.name }}</td>
+    <td>{{ p.city }}</td>
+    <td>Rs. {{ '%.0f'|format(a.price) }}</td>
+    <td>Rs. {{ '%.0f'|format(a.expected_price) }}</td>
+    <td><span class="badge red">+{{ '%.1f'|format(a.extra_percent) }}%</span></td>
+    <td class="muted small">{{ a.created_at.strftime('%d %b %Y %H:%M') }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7">No alerts - all monitored prices are fair.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,124 @@
+brand_name,generic_name,manufacturer,strength,dosage_form,indication,prescription_required,reference_price,price_source
+Panadol,Paracetamol,GSK,500mg,Tablet,"Fever, mild pain",No,35,dataset
+Arinac Forte,Paracetamol + Pseudoephedrine,Abott,400mg + 60mg,Tablet,"Cold, flu, fever, nasal congestion",Yes,75,approx
+Arinac,Paracetamol + Pseudoephedrine,Abbott,200mg + 30mg,General,"Cold, flu, nasal congestion",Yes,65,dataset
+OMC-D,Omeprazole + Domperidone,Sami Pharma,20mg,Tablet,"Acidity, gastric issues",Yes,100,dataset
+Paracetamol,Paracetamol,Various,500mg,Tablet,"Fever, pain",No,30,dataset
+Calpol,Paracetamol (Syrup),GSK,500mg,Tablet,Fever and pain in children,No,130,approx
+Brufen,Ibuprofen,Abbott,400mg,Tablet,"Pain, inflammation",No,70,dataset
+Azomax,Azithromycin,Pfizer,500mg,Tablet,"Infections (respiratory, skin)",Yes,500,dataset
+Amoxil,Amoxicillin,GSK,500mg,Capsule,Bacterial infections,Yes,150,dataset
+Disprol,Paracetamol (Children),Various,500mg,Tablet,"Fever, pain",No,40,dataset
+Augmentin,Amoxicillin + Clavulanic Acid,GSK,625mg,Tablet,Strong bacterial infections,Yes,600,dataset
+Flagyl,Metronidazole,Pfizer,400mg,Tablet,Stomach & intestinal infections,Yes,80,dataset
+Rigix,Cetirizine,AGP,10mg,General,"Allergy, sneezing",No,50,dataset
+Tamsol D,Tamsulosin + Dutasteride,Himont,0.4mg + 0.5mg,Tablet,Prostate enlargement,Yes,200,dataset
+Gravinate,Dimenhydrinate,Platinum Pharma,50mg,Tablet,"Nausea, vomiting, motion sickness",No,50,dataset
+Panadol Extra,Paracetamol + Caffeine,GSK,500mg + 65mg,General,"Headache, fatigue pain",No,70,dataset
+Panadol Extend,Paracetamol (SR),GSK,665mg,General,Long-lasting pain relief,No,100,dataset
+Disprin,Aspirin,Various,300mg,General,"Headache, blood thinner",No,30,dataset
+Risek,Omeprazole,Getz Pharma,20mg,General,"Acidity, ulcers",Yes,100,dataset
+ORS Sachets,Oral Rehydration Salts,Various,N/A,Oral Powder,Dehydration,No,25,approx
+Ventolin,Salbutamol (Inhaler),GSK,4mg,Inhaler,"Asthma, breathing issues",Yes,550,approx
+Ponstan,Mefenamic Acid,Pfizer,250mg,General,"Cramps, toothache",Yes,20,dataset
+Nuberol Forte,Paracetamol + Orphenadrine,Sami Pharma,450mg + 35mg,General,N/A,Yes,55,dataset
+Hydryllin,Expectorant (Compound),Searle,N/A,General,"Cough, congestion",No,65,dataset
+Losec,Omeprazole,AstraZeneca,20mg,General,"GERD, ulcers",Yes,45,dataset
+Cetamol Cold,Paracetamol + Chlorpheniramine,GSK,500mg + 30mg,Tablet,"Cold, fever, body aches",No,25,dataset
+Cetirizine,Cetirizine,AGP,10mg,Tablet,"Allergy, sneezing",No,35,dataset
+Actifed,Triprolidine + Pseudoephedrine,GSK,N/A,General,"Cold, runny nose, cough",No,40,dataset
+Piriton,Chlorpheniramine,GSK,N/A,Tablet,"Allergies, flu symptoms",No,60,dataset
+Naproxen,Naproxen,Bosch,250mg,Tablet,"Joint pain, cramps",Yes,15,dataset
+Celebrex,Celecoxib,Pfizer,200mg,Capsule,"Arthritis, back pain",Yes,300,approx
+Cefspan,Cefixime,Searle,400mg,Tablet,"Throat, ear, sinus infections",Yes,1000,approx
+Levoflox,Levofloxacin,Getz,500mg,Tablet,Urinary & respiratory infections,Yes,680,approx
+Erythrocin,Erythromycin,Bosch,250mg,Tablet,Skin & respiratory infections,Yes,50,dataset
+Montiget,Montelukast,Getz Pharma,10mg,Tablet,"Allergy, asthma",Yes,350,approx
+Zyrtec,Cetirizine,UCB,10mg,Tablet,"Allergy, runny nose",No,280,approx
+Telfast,Fexofenadine,Sanofi,120mg,Tablet,Seasonal allergies,No,720,approx
+Histac,Fexofenadine,AGP,10mg,Tablet,"Allergy, skin rash",No,8,dataset
+Coughnil,Expectorant (Compound),Sami Pharma,N/A,General,"Cough, throat irritation",No,35,dataset
+Broxol,Ambroxol,Searle,N/A,General,Cough with mucus,No,20,dataset
+Benylin,Diphenhydramine (Cough Syrup),Janssen,N/A,General,"Flu, dry cough",No,55,dataset
+Claritek,Loratadine,Getz Pharma,500mg,Tablet,"Throat, lung infections",Yes,65,dataset
+Ibuprofen (Children),Ibuprofen (Syrup),Abbott,N/A,General,N/A,No,45,dataset
+Mucosolvan,Ambroxol,Boehringer,N/A,General,Chest congestion,No,25,dataset
+Zentel,Albendazole,GSK,400mg,Tablet,Worm infestation,No,60,dataset
+Betnovate,Betamethasone (Topical),GSK,N/A,Cream,"Skin allergies, eczema",Yes,250,approx
+Daktarin,Miconazole (Topical),Janssen,N/A,Cream,Fungal infections,Yes,220,approx
+Ciproxin,Ciprofloxacin,Bayer,500mg,Tablet,Urinary and GI infections,Yes,450,approx
+Neurobion,Vitamin B Complex,Merck,N/A,Injection/Vitamin,B12 & nerve pain,No,250,approx
+Entamizole,Metronidazole + Diloxanide,Searle,400mg + 500mg,Tablet,"Amoebiasis, GI infection",Yes,190,approx
+Lomotil,Diphenoxylate + Atropine,Jonas Pharma,2.5mg,Tablet,Diarrhea,Yes,150,approx
+Zantac,Ranitidine,GSK,150mg,General,"Acid reflux, ulcers",Yes,170,approx
+Imodium,Loperamide,Janssen,2mg,Tablet,Diarrhea,No,200,approx
+Spasfon,Phloroglucinol (Antispasmodic),PharmEvo,80mg,Tablet,Abdominal cramps,Yes,250,approx
+Clarinase Repetabs,Loratadine + Pseudoephedrine,MSD,5mg + 120mg,Tablet,"Cold, sinus",Yes,90,dataset
+Histazine,Cetirizine,Hilton Pharma,10mg,Tablet,"Allergy, flu",No,80,dataset
+Myteka,Montelukast,Getz Pharma,10mg,Tablet,"Asthma, allergy",Yes,85,dataset
+Caviplex,Vitamin B Complex,ATCO Pharma,N/A,Tablet,Multivitamin supplement,No,100,dataset
+Volini Gel,Diclofenac (Topical),Reckitt,1% Diclofenac,Gel,"Muscle pain, sprain",No,90,dataset
+Metrogyl Gel,Metronidazole (Topical),Unexo,2% Metronidazole,Gel,"Acne, skin infection",Yes,70,dataset
+Silverex Gel,Silver Sulfadiazine (Topical),Maxitech Pharma,1% Silver Sulfadiazine,Gel,"Burns, wounds",Yes,110,dataset
+Dologel,Choline Salicylate (Oral Gel),Macleods,2% Lidocaine + 0.1% Benzalkonium + 1% Choline Salicylate,Gel,"Mouth ulcers, oral pain",No,95,dataset
+Fastum Gel,Ketoprofen (Topical),Menarini,2.5% Ketoprofen,Gel,Joint/muscle pain,No,90,dataset
+Moov Gel,Topical Analgesic (Herbal),Reckitt Benckiser,1.16% Diclofenac,Topical Gel,"Back pain, sprain",No,150,dataset
+Iodex Ultra Gel,Topical Analgesic (Compound),GSK,5% Iodine Complex,Gel,Joint/muscle relief,No,75,dataset
+Dicloran Gel,Diclofenac (Topical),Sami Pharma,1% Diclofenac,Gel,"Arthritis, pain",Yes,100,dataset
+Burnol Gel,Cetrimide (Topical),Dr. Morepen,0.2% Nitrofurazone + 0.5% Chlorhexidine,Gel,Minor burns,No,95,dataset
+Neosporin Ointment,Neomycin + Bacitracin (Topical),GSK,5000 IU Bacitracin + 3.5 mg Neomycin,Ointment,Infected cuts/allergy,No,125,dataset
+Daktarin Gel,Miconazole (Topical),Janssen Pharma,2% Miconazole Nitrate,Gel,Fungal infections,No,130,dataset
+Betnovate-N Gel,Betamethasone + Neomycin (Topical),GSK,0.1% Betamethasone + 0.5% Neomycin,Gel,"Eczema, psoriasis",Yes,250,dataset
+Refresh Eye Gel,Carmellose Sodium (Eye Gel),Allergan,0.3% Carboxymethylcellulose,Topical Gel,"Eye dryness, strain",No,180,dataset
+Zytee Gel,Lidocaine + Antiseptic (Oral Gel),Shield,8% Choline Salicylate + 2% Lidocaine,Gel,"Mouth ulcers, gum pain",No,170,dataset
+Polyfax Skin Ointment,Bacitracin + Polymyxin (Topical),GlaxoSmithKline,500 IU Polymyxin B + 5 mg Bacitracin,Ointment (Blue),Bacterial skin infections,Yes,160,dataset
+Polyfax Eye Ointment,Bacitracin + Polymyxin (Eye),GlaxoSmithKline,500 IU Polymyxin B + 5 mg Bacitracin,Ophthalmic Ointment,Bacterial eye infections,Yes,120,dataset
+Bactroban,Mupirocin (Topical),Mupri Pharma,2% Mupirocin,Gel,Bacterial skin infections,Yes,110,dataset
+Soframycin,Framycetin (Topical),Franco-Indian Pharma,1% Framycetin,Gel,"Wound healing, cuts",No,190,dataset
+Dermovate,Clobetasol (Topical),Novo Nordisk,0.05% Clobetasol Propionate,Gel,"Severe eczema, psoriasis",Yes,60,dataset
+Lamisil Gel,Terbinafine (Topical),NOVARTIS,1% Terbinafine,Gel,Fungal infections,Yes,100,dataset
+Canesten,Clotrimazole (Topical),Bayer,1% Clotrimazole,Gel,Vaginal/skin fungal infections,No,130,dataset
+Finac Gel,Adapalene + Clindamycin (Topical),Hilton Pharma,0.1% Tretinoin,Topical Gel,Male pattern hair loss,Yes,250,dataset
+Zindaclin Gel,Clindamycin (Topical),GSK,1% Clindamycin,Gel,Acne vulgaris,Yes,180,dataset
+Retin-A Gel,Tretinoin (Topical),Janssen,0.025% Tretinoin,Gel,"Acne, anti-aging",Yes,170,dataset
+Emla Gel,Lidocaine + Prilocaine (Topical),AstraZeneca,2.5% Lidocaine + 2.5% Prilocaine,Topical Gel,Skin numbing for procedures,Yes,160,dataset
+Voveran Emulgel,Diclofenac (Topical),Novartis,1.16% Diclofenac Diethylamine,Gel,Joint/muscle inflammation,No,120,dataset
+Terbinafine Gel,Terbinafine (Topical),Sami Pharma,1% Terbinafine,Gel,Skin fungal infection,Yes,110,dataset
+Aczone Gel,Dapsone (Topical),Ali Gohar Pharma,5% Dapsone,Gel,Acne vulgaris,Yes,190,dataset
+Aloe Vera Gel,Aloe Vera (Topical),Pure Leaf,N/A,Gel,"Skin moisturizing, sunburn",No,60,dataset
+Candid-B Cream,Clotrimazole + Beclomethasone (Topical),Glenmark,1% Clotrimazole + 0.05% Beclomethasone,Gel (Clotrimazole + Beclomethasone),Fungal infections & inflammation,Yes,100,dataset
+Brufen DS,Ibuprofen,Abbott Laboratories,100mg/5ml,Syrup / Suspension,Fever and pain (Ibuprofen DS),No,135.06,drap_mrp
+Glucophage,Metformin,Various,500mg,Tablet,Type 2 diabetes (Metformin),Yes,221.45,drap_mrp
+Combination,Paracetamol + Diphenhydramine,Various,20's,Tablet,Cold and flu (Paracetamol + Diphenhydramine),No,192.0,drap_mrp
+Bilastine,Bilastine,Various,50's,Tablet,Allergic rhinitis (Bilastine),Yes,1723.0,drap_mrp
+Tofacitinib,Tofacitinib,Various,10mg,Tablet,Rheumatoid arthritis (JAK inhibitor),Yes,26710.0,drap_mrp
+Lorviqua,Lorlatinib,Various,100mg,Tablet,Lung cancer (ALK inhibitor),Yes,846857.0,drap_mrp
+Ibrance,Palbociclib,Various,75/100/125mg,Tablet,Breast cancer (CDK4/6 inhibitor),Yes,74510.0,drap_mrp
+Glucophage SR,Metformin (SR),Abbott,500mg,Tablet,Type 2 diabetes (sustained release),Yes,320.0,curated
+Amaryl,Glimepiride,Sanofi,2mg,Tablet,Type 2 diabetes,Yes,410.0,curated
+Januvia,Sitagliptin,MSD,50mg,Tablet,Type 2 diabetes (DPP-4 inhibitor),Yes,1350.0,curated
+Lantus SoloStar,Insulin Glargine,Sanofi,100IU/ml,Insulin Pen,Diabetes (long-acting insulin),Yes,4600.0,curated
+Mixtard 30,Human Insulin 70/30,Novo Nordisk,100IU/ml,Insulin Vial,Diabetes (pre-mixed insulin),Yes,1250.0,curated
+Concor,Bisoprolol,Merck,5mg,Tablet,"High BP, heart failure",Yes,380.0,curated
+Tenormin,Atenolol,AstraZeneca,50mg,Tablet,"High BP, angina",Yes,240.0,curated
+Exforge,Amlodipine + Valsartan,Novartis,5mg + 160mg,Tablet,High BP (combination),Yes,780.0,curated
+Lipitor,Atorvastatin,Pfizer,10mg,Tablet,High cholesterol,Yes,550.0,curated
+Lasix,Furosemide,Sanofi,40mg,Tablet,"Fluid retention, high BP",Yes,90.0,curated
+Aldactone,Spironolactone,Pfizer,25mg,Tablet,"Heart failure, edema",Yes,210.0,curated
+Nexium,Esomeprazole,AstraZeneca,40mg,Tablet,"Severe acidity, GERD",Yes,890.0,curated
+Tecta,Pantoprazole,Pharma Health Pakistan,40mg,Tablet,"Acidity, stomach ulcers",Yes,210.0,curated
+Motilium,Domperidone,Janssen,10mg,Tablet,"Nausea, vomiting, gastric emptying",Yes,190.0,curated
+Singulair,Montelukast,MSD,10mg,Tablet,"Asthma prevention, allergy",Yes,640.0,curated
+Ventolin Evohaler,Salbutamol (Inhaler),GSK,100mcg/dose,Inhaler,Asthma attack relief,Yes,950.0,curated
+Seretide Diskus,Salmeterol + Fluticasone,GSK,250mcg,Inhaler,Asthma maintenance therapy,Yes,3200.0,curated
+Zithromax,Azithromycin,Pfizer,500mg,Tablet,Bacterial infections,Yes,680.0,curated
+Tavanic,Levofloxacin,Sanofi,500mg,Tablet,Chest and urine infections,Yes,720.0,curated
+Suprax,Cefixime,Various,400mg,Capsule,Bacterial infections,Yes,950.0,curated
+Allegra,Fexofenadine,Sanofi,120mg,Tablet,"Allergy, hay fever",No,620.0,curated
+Avil,Pheniramine,Sanofi,25mg,Tablet,"Allergy, itching",No,60.0,curated
+Surbex-Z,Multivitamin + Zinc,Abbott,-,Tablet,"Vitamin deficiency, immunity",No,250.0,curated
+Fefol,Iron + Folic Acid,GSK,150mg + 0.5mg,Capsule,Iron deficiency anemia,No,340.0,curated
+Osteocare,Calcium + Magnesium + Zinc + D3,Vitabiotics,-,Tablet,"Bone health, calcium deficiency",No,520.0,curated
+Eltroxin,Thyroxine Sodium,GSK,50mcg,Tablet,Hypothyroidism (thyroid hormone),Yes,180.0,curated
+Tobrasol,Tobramycin (Eye Drops),Various,0.3%,Eye Drops,Eye infection (bacterial conjunctivitis),Yes,240.0,curated
+Deltacortril,Prednisolone,Pfizer,5mg,Tablet,"Inflammation, autoimmune conditions",Yes,160.0,curated

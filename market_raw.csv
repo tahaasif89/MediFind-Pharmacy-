@@ -1,0 +1,56 @@
+generic_name,brand_name,manufacturer,strength,dosage_form,pack_size,price_pkr,price_type,source,source_url,date_noted,notes
+Paracetamol,Panadol,GSK,500mg,Tablet,200's,762.93,DRAP_MRP,DRAP PharmaPrice Index (via pakera.pk),https://pakera.pk/drap-medicine-price-increase-2026/,2026-09-30,Effective 23 Jul 2026; Essential category
+Paracetamol,Panadol,GSK,500mg,Tablet,1 strip (10's),35.00,market_listing,sehatmedi.com,https://sehatmedi.com/products/gsk-panadol-tablet-500mg-1-strip,2026-10-18,Out of stock at crawl
+Paracetamol,Panadol,GSK,500mg,Tablet,20's,750.00,market_listing,sehatmedi.com,https://sehatmedi.com/products/panadol-tablets-500mg,2026-10-18,Out of stock at crawl
+Paracetamol,Panadol,GSK,500mg,Tablet,1 strip (10's),34.00,market_listing,dvago.pk,https://www.dvago.pk/p/risek-cap-20-mg-21s,2026-10-18,Shown as frequently-bought-together item on Risek page
+Paracetamol,Panadol Extend,GSK,665mg,Tablet,24's,122.00,market_listing,sehatmedi.com,https://sehatmedi.com/products/panadol-extend-tablets-665mg,2026-10-18,Out of stock at crawl
+Ibuprofen,Brufen,Abbott Laboratories,400mg,Tablet,30's,757.00,market_listing,sehatmund.com,https://sehatmund.com/products/brufen-400mg-tablet,2026-10-18,In stock
+Ibuprofen,Brufen,Abbott Laboratories,400mg,Tablet,1 strip (10's),30.30,market_listing,healthwire.pk,https://healthwire.pk/pharmacy/medicine/brufen-400mg-tab-250-s,2026-10-18,Listed per strip
+Ibuprofen,Brufen,Abbott Laboratories,400mg,Tablet,pack not stated,80.00,market_listing,behtarsehat.pk,https://behtarsehat.pk/product/brufen-tablets-400mg/,2026-10-18,Pack size not stated on listing
+Ibuprofen,Brufen DS,Abbott Laboratories,100mg/5ml,Suspension,120ml,135.06,DRAP_MRP,DRAP PharmaPrice Index (via pakera.pk),https://pakera.pk/drap-medicine-price-increase-2026/,2026-09-30,Effective 22 Jul 2026; Essential category
+"Amoxicillin + Clavulanic acid",Augmentin,GSK,375mg,Tablet,6's,774.49,market_listing,sehatmedi.com,https://sehatmedi.com/products/augmentin-375mg-tablet-1x6s,2026-10-18,Out of stock
+"Amoxicillin + Clavulanic acid",Augmentin,GSK,625mg,Tablet,12's,546.48,market_listing,sehatmedi.com,https://sehatmedi.com/products/augmentin-625mg-tablet-1-x-6s,2026-10-18,Out of stock
+"Amoxicillin + Clavulanic acid",Augmentin,GSK,1000mg,Tablet,6's,466.00,market_listing,derma.pk,https://derma.pk/products/augmentin-tablets-1g,2026-10-18,In stock
+"Amoxicillin + Clavulanic acid",Augmentin,GSK,156.25mg/5ml,Suspension,60ml,196.89,DRAP_MRP,DRAP PharmaPrice Index (via pakera.pk),https://pakera.pk/drap-medicine-price-increase-2026/,2026-09-30,Effective 23 Jul 2026; Essential category
+"Amoxicillin + Clavulanic acid",Augmentin,GSK,457mg/5ml,Suspension,100ml,404.00,market_listing,sehatmedi.com,https://sehatmedi.com/products/augmentin-457mg,2026-10-18,Out of stock
+"Amoxicillin + Clavulanic acid",Augmentin,GSK,375mg,Tablet,1 strip (6's),255.50,market_listing,dawahealthcare.biz,https://dawahealthcare.biz/products/augmentin-375-tab,2026-10-18,
+Omeprazole,Risek,Getz Pharma,20mg,Capsule,"2x7's (14's)",991.14,DRAP_MRP,DRAP PharmaPrice Index (via pakera.pk),https://pakera.pk/drap-medicine-price-increase-2026/,2026-09-30,"Effective 27 Jul 2026; Essential category; NOTE: conflicts with market listings below — source discrepancy flagged"
+Omeprazole,Risek,Getz Pharma,20mg,Capsule,21's,193.20,market_listing,dawahealthcare.biz,https://dawahealthcare.biz/collections/medicine/products/risek-20mg-cap-21s,2026-10-18,
+Omeprazole,Risek,Getz Pharma,20mg,Capsule,21's,610.00,market_listing,dwatson.pk,https://dwatson.pk/risek-20mg-cap-21s.html,2026-10-18,"Conflicts with Rs193.20 listing for same pack — price varies by source; same Rs610 at superhealth.com.pk and cshpharmacy.com.pk"
+Omeprazole,Risek,Getz Pharma,20mg,Capsule,"3x7's (21's)",165.00,market_listing,dawaai.pk,https://dawaai.pk/medicine/risek-20-mg-capsules-3-x-7s-pack-49887.html,2026-10-18,In stock
+Omeprazole,Losec,,20mg,Capsule,per unit,67.85,market_listing,PYPA claim via pakistantoday.com.pk,https://www.pakistantoday.com.pk/2026/07/21/five-pharma-firms-exited-pakistan-after-medicine-price-deregulation-pypa,2026-07-21,Per-unit basis unclear in source; treat as indicative only
+Metformin,Glucophage,,500mg,Tablet,"5x10's (50's)",221.45,DRAP_MRP,DRAP PharmaPrice Index (via pakera.pk),https://pakera.pk/drap-medicine-price-increase-2026/,2026-09-30,Effective 23 Jul 2026; Essential category
+Aspirin,Disprin,,300mg,Tablet,100's,334.13,DRAP_MRP,DRAP PharmaPrice Index (via pakera.pk),https://pakera.pk/drap-medicine-price-increase-2026/,2026-09-30,Effective 23 Jul 2026; Low-price category
+Aspirin,Ascard,,75mg,Tablet,1 strip (10's),30.00,market_listing,dvago.pk,https://www.dvago.pk/p/risek-cap-20-mg-21s,2026-10-18,Frequently-bought-together item on Risek page
+Domperidone,Motilium,,10mg,Tablet,1 box (3 strips),190.00,market_listing,dvago.pk,https://www.dvago.pk/p/risek-cap-20-mg-21s,2026-10-18,Frequently-bought-together item on Risek page
+Diclofenac sodium,Caflam,,50mg,Tablet,1 strip (10's),194.00,market_listing,dvago.pk,https://www.dvago.pk/p/risek-cap-20-mg-21s,2026-10-18,Frequently-bought-together item on Risek page
+"Paracetamol + Orphenadrine",Nuberol Forte,,650mg/50mg,Tablet,1 strip (5's),62.00,market_listing,dvago.pk,https://www.dvago.pk/p/risek-cap-20-mg-21s,2026-10-18,Frequently-bought-together item on Risek page
+Montelukast,Singulair,,10mg,Tablet,per unit,93.00,market_listing,PYPA claim via pakistantoday.com.pk,https://www.pakistantoday.com.pk/2026/07/21/five-pharma-firms-exited-pakistan-after-medicine-price-deregulation-pypa,2026-07-21,Per-unit basis unclear in source; treat as indicative only
+Escitalopram,Cipralex,Lundbeck,10mg,Tablet,per unit,100.00,market_listing,PYPA claim via pakistantoday.com.pk,https://www.pakistantoday.com.pk/2026/07/21/five-pharma-firms-exited-pakistan-after-medicine-price-deregulation-pypa,2026-07-21,"Per-unit basis unclear; same article notes Lundbeck exited Pakistan"
+Pregabalin,Lyrica,,75mg,Capsule,per unit,143.67,market_listing,PYPA claim via pakistantoday.com.pk,https://www.pakistantoday.com.pk/2026/07/21/five-pharma-firms-exited-pakistan-after-medicine-price-deregulation-pypa,2026-07-21,Per-unit basis unclear in source; treat as indicative only
+Atorvastatin,Lipiget,,20mg,Tablet,per unit,55.00,market_listing,PYPA claim via pakistantoday.com.pk,https://www.pakistantoday.com.pk/2026/07/21/five-pharma-firms-exited-pakistan-after-medicine-price-deregulation-pypa,2026-07-21,Per-unit basis unclear in source; treat as indicative only
+Rivaroxaban,Xarelto,Bayer,10mg,Tablet,pack,3159.00,market_listing,Senate session via minutemirror.com.pk,https://minutemirror.com.pk/drug-prices-deregulation-and-delays-put-drap-in-senate-crosshairs-502013/,2026-10-16,Increased from Rs2,862 per Senate briefing
+Enoxaparin,Inhixa,,Injection,pack,1482.00,market_listing,Senate session via minutemirror.com.pk,https://minutemirror.com.pk/drug-prices-deregulation-and-delays-put-drap-in-senate-crosshairs-502013/,2026-10-16,Increased from Rs1,344 per Senate briefing
+Diazepam,Valium,,Ampoule,pack,392.00,market_listing,Senate session via minutemirror.com.pk,https://minutemirror.com.pk/drug-prices-deregulation-and-delays-put-drap-in-senate-crosshairs-502013/,2026-10-16,Increased from Rs347 per Senate briefing
+"Rifampicin + Isoniazid",Rifapin H,,300mg,Tablet,pack,4128.00,market_listing,Senate session via minutemirror.com.pk,https://minutemirror.com.pk/drug-prices-deregulation-and-delays-put-drap-in-senate-crosshairs-502013/,2026-10-16,Increased from Rs4,002 per Senate briefing
+Ciprofloxacin,Novidat,,500mg,Tablet,10's,445.00,market_listing,khasmart.pk,https://khasmart.pk/product/novidat-tablet-500mg/,2026-10-18,In stock; same Rs445 at taabib.com and supercarepharma.com
+Ciprofloxacin,Novidat,,500mg,Tablet,10's,380.00,market_listing,derma.pk,https://derma.pk/products/novidat-tablets-500mg,2026-10-18,
+Ciprofloxacin,Novidat,,500mg,Tablet,10's,310.00,market_listing,dawailo.pk,https://dawailo.pk/shop/novidat-500mg/,2026-10-18,In stock
+Ciprofloxacin,Novidat,,500mg,Tablet,10's,360.00,market_listing,dawaai.pk,https://dawaai.pk/medicine/novidat-500mg-429.html,2026-10-18,In stock
+Ciprofloxacin,Novidat,,500mg,Tablet,1 strip,422.80,market_listing,dawahealthcare.biz,https://dawahealthcare.biz/collections/ciprofloxacin500mg/products/novidat-500mg-tab,2026-10-18,
+Cetirizine,Alerid,Pharmatec Pakistan,10mg,Tablet,10's,73.51,market_listing,dawaai.pk,https://dawaai.pk/medicine/alerid-1-18674.html,2026-10-18,Out of stock
+Cetirizine,Rigix,,10mg,Tablet,30's,330.00,market_listing,derma.pk,https://derma.pk/products/rigix-tablets-certirizine-hydrochloride-10mg-pack-of-30-film-coated-tablets,2026-10-18,In stock
+Cetirizine,Zyrtec,GSK,10mg,Tablet,30's,445.00,market_listing,myvitaminstore.pk,https://www.myvitaminstore.pk/products/gsk-zyrtec-tablets-10mg,2026-10-18,In stock
+Azithromycin,Azomax,Sandoz,500mg,Tablet,6's,713.00,market_listing,medimart.pk,https://medimart.pk/product/azomax-500mg-tablet/,2026-10-18,In stock
+Azithromycin,Azomax,Sandoz,500mg,Tablet,6's,534.66,market_listing,onehealth.pk,https://onehealth.pk/products/azomax-tab-500-mg-6s,2026-10-18,Out of stock
+Azithromycin,Azomax,Sandoz,500mg,Tablet,1 strip (3's),253.80,market_listing,healthwire.pk,https://healthwire.pk/pharmacy/medicine/azomax-tab-500-mg-6-s,2026-10-18,10% discount applied on listing
+Azithromycin,Azomax,Sandoz,500mg,Capsule,"2x3's (6's)",483.00,market_listing,taabib.com,https://www.taabib.com/collections/circulatory-system/products/azomax-500-capsules-500mg-1-box-2-strips-1-strip-3-capsules,2026-10-18,In stock
+Azithromycin,Zomax,,500mg,Tablet,6's,461.00,market_listing,medimart.pk,https://medimart.pk/product/zomax-500mg-tablet/,2026-10-18,In stock
+Amlodipine,Norvasc,Pfizer,5mg,Tablet,30's,480.62,market_listing,smarthealer.pk,https://smarthealer.pk/product/norvasc-5mg-tablet/,2026-10-18,On sale (was Rs510)
+Amlodipine,Norvasc,Pfizer,5mg,Tablet,30's,503.00,market_listing,sehatmund.com,https://sehatmund.com/products/norvasc-tab-5mg,2026-10-18,In stock
+Amlodipine,Norvasc,Pfizer,5mg,Tablet,30's,517.00,market_listing,supercarepharma.com,https://supercarepharma.com/products/norvasc-5mg-tablet,2026-10-18,In stock
+"Paracetamol + Diphenhydramine",Combination,,,Tablet,20's,192.00,DRAP_MRP,SRO 1092(I)/2023 via dawn.com,https://www.dawn.com/news/1772063/drap-notifies-prices-of-25-new-drugs,2023-08-25,
+Bilastine,Bilastine,,,Tablet,50's,1723.00,DRAP_MRP,SRO 1092(I)/2023 via dawn.com,https://www.dawn.com/news/1772063/drap-notifies-prices-of-25-new-drugs,2023-08-25,
+Tofacitinib,Tofacitinib,,10mg,Tablet,10's,26710.00,DRAP_MRP,SRO 1092(I)/2023 via dawn.com,https://www.dawn.com/news/1772063/drap-notifies-prices-of-25-new-drugs,2023-08-25,
+Lorlatinib,Lorviqua,,100mg,Tablet,30's,846857.00,DRAP_MRP,SRO 1092(I)/2023 via dawn.com,https://www.dawn.com/news/1772063/drap-notifies-prices-of-25-new-drugs,2023-08-25,
+Palbociclib,Ibrance,,"75/100/125mg",Tablet,7's,74510.00,DRAP_MRP,SRO 1092(I)/2023 via dawn.com,https://www.dawn.com/news/1772063/drap-notifies-prices-of-25-new-drugs,2023-08-25,

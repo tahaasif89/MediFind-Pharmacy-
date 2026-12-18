@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Dawa Finder{% endblock %} | Dawa Finder</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<nav class="topnav">
+  <a href="/" class="brand">DAWA<span>FINDER</span></a>
+  <div class="navlinks">
+    <a href="/">Home</a>
+    <a href="/nearby">Nearby Map</a>
+    <a href="/docs" target="_blank">API Docs</a>
+    {% if user %}
+      {% if user.role == 'admin' %}<a href="/admin">Admin Panel</a>{% endif %}
+      {% if user.role == 'pharmacy' %}<a href="/pharmacy">My Pharmacy</a>{% endif %}
+      <form method="post" action="/logout" class="inline"><button class="btn btn-outline">Logout</button></form>
+    {% else %}
+      <a href="/login">Pharmacy / Admin Login</a>
+    {% endif %}
+  </div>
+</nav>
+<header class="hero">
+  <h1>DAWA<span>FINDER</span></h1>
+  <p class="tagline">{{ tagline }}</p>
+</header>
+<main class="container">
+  {% if msg %}<div class="banner ok">{{ msg }}</div>{% endif %}
+  {% if err %}<div class="banner err">{{ err }}</div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer">
+  <p><b>Dawa Finder</b> - FastAPI project (BSAI 5th semester) &middot; Data: Pakistan Medicines
+  Dataset + DRAP MRP references (demo project, prices approximate)</p>
+  <p><a href="/docs">Interactive API documentation (Swagger UI)</a></p>
+</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

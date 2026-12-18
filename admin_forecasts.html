@@ -1,0 +1,24 @@
+{% extends "_admin.html" %}
+{% block title %}Shortage Forecasts{% endblock %}
+{% block admin_title %}📉 Critical Shortage Forecasts (AI){% endblock %}
+{% block admin_content %}
+<p class="muted">Predicted stock-outs across the partner network - CRITICAL means 7 days or less
+of stock remaining at the current depletion rate. Sparkline = last 10 days of stock.</p>
+<table class="tbl">
+  <tr><th>Medicine</th><th>Pharmacy</th><th>City</th><th>Qty</th><th>Depletion/day</th><th>Days left</th><th>Risk</th><th>Trend</th></tr>
+  {% for c in critical %}
+  <tr>
+    <td><b>{{ c.brand_name }}</b><br><span class="muted small">{{ c.generic_name }}</span></td>
+    <td>{{ c.pharmacy }}</td>
+    <td>{{ c.city }}</td>
+    <td>{{ c.qty }}</td>
+    <td>{{ c.depletion_per_day if c.depletion_per_day is not none else '-' }}</td>
+    <td><b>{{ c.days_left if c.days_left is not none else '-' }}</b></td>
+    <td><span class="badge {{ 'red' if c.risk != 'out_of_stock' else 'grey' }}">{{ 'OUT' if c.risk == 'out_of_stock' else 'CRITICAL' }}</span></td>
+    <td><svg width="90" height="26"><polyline fill="none" stroke="#e02424" stroke-width="2" points="{{ c.sparkline }}"/></svg></td>
+  </tr>
+  {% else %}
+  <tr><td colspan="8">No critical shortages predicted right now.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

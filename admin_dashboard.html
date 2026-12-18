@@ -1,0 +1,42 @@
+{% extends "_admin.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block admin_title %}📊 Dashboard{% endblock %}
+{% block admin_content %}
+<section class="cards small-cards">
+  <div class="card"><span class="num">{{ counts.medicines }}</span><span>Medicines</span></div>
+  <div class="card"><span class="num">{{ counts.pharmacies }}</span><span>Partner Pharmacies</span></div>
+  <div class="card ok"><span class="num">{{ counts.cities }}</span><span>Cities Covered</span></div>
+  <div class="card"><span class="num">{{ counts.listings }}</span><span>Live Listings</span></div>
+  <div class="card warn"><span class="num">{{ counts.alerts }}</span><span>Price Alerts</span></div>
+  <div class="card {% if avg_premium > 15 %}warn{% else %}ok{% endif %}"><span class="num">{{ avg_premium }}%</span><span>Avg premium vs reference</span></div>
+</section>
+
+<div class="admin-grid">
+  <div>
+    <h3>Recent AI overcharge alerts <a class="btn btn-outline small" href="/admin/alerts">View all</a></h3>
+    <table class="tbl">
+      <tr><th>Medicine</th><th>Pharmacy</th><th>Price vs expected</th><th>Extra</th></tr>
+      {% for a, m, p in alerts %}
+      <tr><td>{{ m.brand_name }}</td><td>{{ p.name }} <span class="muted small">({{ p.city }})</span></td>
+          <td>Rs. {{ '%.0f'|format(a.price) }} vs {{ '%.0f'|format(a.expected_price) }}</td>
+          <td><span class="badge red">+{{ '%.1f'|format(a.extra_percent) }}%</span></td></tr>
+      {% else %}
+      <tr><td colspan="4">No alerts yet.</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  <div>
+    <h3>Critical shortage forecasts <a class="btn btn-outline small" href="/admin/forecasts">View all</a></h3>
+    <table class="tbl">
+      <tr><th>Medicine</th><th>Pharmacy</th><th>Days left</th><th>Risk</th></tr>
+      {% for c in critical %}
+      <tr><td>{{ c.brand_name }}</td><td>{{ c.pharmacy }} <span class="muted small">({{ c.city }})</span></td>
+          <td><b>{{ c.days_left if c.days_left is not none else '-' }}</b></td>
+          <td><span class="badge {{ 'red' if c.risk != 'out_of_stock' else 'grey' }}">{{ 'OUT' if c.risk == 'out_of_stock' else 'CRITICAL' }}</span></td></tr>
+      {% else %}
+      <tr><td colspan="4">No critical shortages right now.</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "_admin.html" %}
+{% block title %}Partner Pharmacies{% endblock %}
+{% block admin_title %}🏪 Partner Pharmacies ({{ phs|length }} stores nationwide){% endblock %}
+{% block admin_content %}
+<details class="manage-box" {% if edit_ph %}open{% endif %}>
+  <summary>{% if edit_ph %}✏️ Edit pharmacy: {{ edit_ph.name }}{% else %}➕ Add a new partner pharmacy{% endif %}</summary>
+  <form method="post" action="/admin/pharmacies/save" class="manageform">
+    {% if edit_ph %}<input type="hidden" name="id" value="{{ edit_ph.id }}">{% endif %}
+    <input type="text" name="name" placeholder="Pharmacy name" value="{{ edit_ph.name if edit_ph else '' }}" required>
+    <input type="text" name="area" placeholder="Area / market" value="{{ edit_ph.area if edit_ph else '' }}" required>
+    <input type="text" name="city" placeholder="City" value="{{ edit_ph.city if edit_ph else '' }}" required>
+    <input type="number" step="any" name="lat" placeholder="Latitude" value="{{ edit_ph.lat if edit_ph else '' }}" required>
+    <input type="number" step="any" name="lon" placeholder="Longitude" value="{{ edit_ph.lon if edit_ph else '' }}" required>
+    <input type="text" name="phone" placeholder="Phone (042-xxxxxxx)" value="{{ edit_ph.phone if edit_ph else '' }}">
+    <input type="text" name="open_hours" placeholder="Open hours" value="{{ edit_ph.open_hours if edit_ph else '9:00 AM - 11:00 PM' }}">
+    <label class="chk"><input type="checkbox" name="delivery_available" value="1" {% if edit_ph and edit_ph.delivery_available %}checked{% endif %}> Offers home delivery</label>
+    <input type="number" step="0.01" name="delivery_fee" placeholder="Delivery fee" value="{{ edit_ph.delivery_fee if edit_ph else 0 }}">
+    <input type="number" step="0.01" name="min_order" placeholder="Min order (Rs.)" value="{{ edit_ph.min_order if edit_ph else 0 }}">
+    <button class="btn btn-primary">💾 Save pharmacy</button>
+    {% if edit_ph %}<a class="btn btn-outline" href="/admin/pharmacies">Cancel</a>{% endif %}
+  </form>
+</details>
+
+<h3>Nationwide partner network <span class="muted small">(grouped by city - live listing counts)</span></h3>
+{% set cities = phs|groupby('obj.city') %}
+{% for city, stores in cities %}
+<h4 class="cityhead">📍 {{ city }} <span class="badge grey">{{ stores|length }} store(s)</span></h4>
+<table class="tbl">
+  <tr><th>Pharmacy</th><th>Area</th><th>Phone</th><th>Open hours</th><th>Listings</th><th>Delivery</th><th>Actions</th></tr>
+  {% for item in stores %}
+  <tr>
+    <td><b>{{ item.obj.name }}</b></td>
+    <td>{{ item.obj.area }}</td>
+    <td>{{ item.obj.phone }}</td>
+    <td class="muted small">{{ item.obj.open_hours }}</td>
+    <td><span class="badge blue">{{ item.listings }}</span></td>
+    <td>{% if item.obj.delivery_available %}<span class="badge green">Rs. {{ '%.0f'|format(item.obj.delivery_fee) }} · min {{ '%.0f'|format(item.obj.min_order) }}</span>
+        {% else %}<span class="badge grey">Pickup only</span>{% endif %}</td>
+    <td class="actions">
+      <a class="btn btn-outline small" href="/admin/pharmacies?edit={{ item.obj.id }}">✏️ Edit</a>
+      <form method="post" action="/admin/pharmacies/delete" class="inline" onsubmit="return confirm('Delete {{ item.obj.name }}?')">
+        <input type="hidden" name="id" value="{{ item.obj.id }}">
+        <button class="btn small del">🗑</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endfor %}
+{% endblock %}

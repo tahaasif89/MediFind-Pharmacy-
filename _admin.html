@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Admin{% endblock %} | Dawa Finder Admin</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="admin-body">
+<aside class="adminsidebar">
+  <div class="as-brand">💊 DAWA<span>FINDER</span><small>ADMIN PANEL</small></div>
+  <nav class="as-nav">
+    <a href="/admin" class="{{ 'active' if section == 'admin_dashboard' }}"><span>📊</span> Dashboard</a>
+    <a href="/admin/pharmacies" class="{{ 'active' if section == 'admin_pharmacies' }}"><span>🏪</span> Partner Pharmacies</a>
+    <a href="/admin/medicines" class="{{ 'active' if section == 'admin_medicines' }}"><span>💊</span> Medicines Database</a>
+    <a href="/admin/alerts" class="{{ 'active' if section == 'admin_alerts' }}"><span>⚠️</span> Price Alerts</a>
+    <a href="/admin/forecasts" class="{{ 'active' if section == 'admin_forecasts' }}"><span>📉</span> Shortage Forecasts</a>
+  </nav>
+  <div class="as-foot">
+    <a href="/" target="_blank"><span>🌐</span> Public Website</a>
+    <a href="/docs" target="_blank"><span>🧩</span> API Docs</a>
+    <form method="post" action="/logout"><button class="as-logout"><span>🚪</span> Logout</button></form>
+  </div>
+</aside>
+<main class="adminmain">
+  <header class="admin-topbar">
+    <h1>{% block admin_title %}{% endblock %}</h1>
+    <div class="at-right">
+      {% if user %}<span class="badge blue">{{ user.username }}</span>{% endif %}
+      <span class="badge grey">Administrator</span>
+    </div>
+  </header>
+  <section class="admin-content">
+    {% block admin_content %}{% endblock %}
+  </section>
+</main>
+</body>
+</html>

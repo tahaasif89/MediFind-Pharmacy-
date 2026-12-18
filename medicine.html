@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block title %}{{ med.brand_name }}{% endblock %}
+{% block content %}
+<h2 class="medtitle">{{ med.brand_name }}
+  <span class="badge grey">{{ med.strength }}</span>
+  {% if med.prescription_required == 'Yes' %}<span class="badge yellow">Rx required</span>{% endif %}
+</h2>
+<p class="muted">{{ med.generic_name }} &middot; {{ med.manufacturer }} &middot; {{ med.dosage_form }}
+  &middot; {{ med.indication }} &middot; Reference price: <b>Rs. {{ '%.0f'|format(med.reference_price) }}</b>
+  ({{ med.price_source }})</p>
+
+<div class="locbar">
+  {% if lat %}
+    <span class="badge green">📍 Location set ({{ '%.2f'|format(lat) }}, {{ '%.2f'|format(lon) }})</span>
+    <a class="btn btn-outline small" href="/medicine/{{ med.id }}">Change location</a>
+  {% else %}
+    <span class="badge yellow">📍 Location not set</span>
+    <button class="btn btn-primary small" onclick="setMyLocation()">🛰️ Use my live location</button>
+    <a class="btn btn-outline small" href="/nearby?medicine_id={{ med.id }}">Or use the map</a>
+  {% endif %}
+</div>
+
+<!-- KNN store finder -->
+{% if knn %}
+<h3>🎯 Nearest stores with this medicine <span class="muted small">(KNN model: sklearn NearestNeighbors, haversine)</span></h3>
+<div class="results">
+  {% for s in knn.stores %}
+  <div class="row-card {% if s.is_nearest %}nearest{% endif %}">
+    <div>
+      {% if s.is_nearest %}<span class="badge green">🎯 NEAREST TO YOU</span>{% endif %}
+      {% if s.low_stock %}<span class="badge yellow">Low stock ({{ s.qty }} left)</span>{% endif %}
+      <b>{{ s.name }}</b> <span class="badge grey">{{ s.distance_km }} km</span>
+      <p class="muted">{{ s.area }}, {{ s.city }} · {{ s.phone }}</p>
+    </div>
+    <div class="pricebox">
+      <span class="price">Rs. {{ '%.0f'|format(s.price) }}</span>
+      <span class="muted small">{{ s.qty }} pcs in stock</span>
+      <a class="btn btn-outline small" href="{{ s.maps_link }}" target="_blank">🧭 Directions</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<!-- AI fair-price table -->
+<h3>Where to buy (prices checked by AI)</h3>
+<table class="tbl">
+  <tr><th>Pharmacy</th><th>Distance</th><th>Stock</th><th>Price</th><th>AI verdict</th></tr>
+  {% for r in rows %}
+  <tr>
+    <td><b>{{ r.name }}</b><br><span class="muted small">{{ r.area }}, {{ r.city }}</span></td>
+    <td>{% if r.distance_km is defined %}<b>{{ r.distance_km }}</b> km{% else %}-{% endif %}</td>
+    <td>{{ r.qty }} pcs</td>
+    <td><b class="price">Rs. {{ '%.0f'|format(r.price) }}</b></td>
+    <td>{% if r.status == 'fair' %}<span class="badge green">FAIR</span>
+        {% else %}<span class="badge red">+{{ '%.0f'|format(r.extra_percent) }}% OVERCHARGE</span>{% endif %}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5">No pharmacy has this medicine in stock right now - check the alternatives below.</td></tr>
+  {% endfor %}
+</table>
+
+<!-- Dosage & usage guide (doctor data) -->
+<h3>🩺 Dosage &amp; Usage Guide <span class="muted small">(clinically reviewed reference)</span></h3>
+<div class="dosecard">
+  <table class="tbl plain">
+    <tr><td>Used for</td><td><b>{{ med.indication }}</b></td></tr>
+    <tr><td>How many times a day</td><td><b>{{ dose.frequency }}</b></td></tr>
+    <tr><td>Quantity per dose</td><td><b>{{ dose.quantity }}</b></td></tr>
+    <tr><td>Timing</td><td>{{ dose.timing }}</td></tr>
+    <tr><td>Typical course</td><td>{{ dose.course }}</td></tr>
+    <tr><td>Safety notes</td><td>{{ dose.safety }}</td></tr>
+    <tr><td>🩺 See a doctor if</td><td><b>{{ dose.see_doctor }}</b></td></tr>
+  </table>
+  <p class="muted small">{{ dose.disclaimer }}</p>
+</div>
+
+<!-- Shortage forecast -->
+<h3>📉 Shortage forecast (AI)</h3>
+<table class="tbl">
+  <tr><th>Pharmacy</th><th>Current stock</th><th>Depletion / day</th><th>Days left</th><th>Risk</th></tr>
+  {% for f in forecasts %}
+  <tr>
+    <td>{{ f.name }} ({{ f.city }})</td>
+    <td>{{ f.qty }}</td>
+    <td>{{ f.depletion_per_day if f.depletion_per_day is not none else '-' }}</td>
+    <td>{{ f.days_left if f.days_left is not none else '-' }}</td>
+    <td>{% if f.risk == 'critical' %}<span class="badge red">CRITICAL</span>
+        {% elif f.risk == 'warning' %}<span class="badge yellow">WARNING</span>
+        {% elif f.risk == 'out_of_stock' %}<span class="badge grey">OUT OF STOCK</span>
+        {% else %}<span class="badge green">OK</span>{% endif %}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<!-- Alternatives -->
+<h3>🔄 Alternatives <span class="muted small">(same molecule first, then same purpose - with live availability)</span></h3>
+{% if not_near %}
+<div class="banner err">No pharmacy within <b>2 km</b> of your location has <b>{{ med.brand_name }}</b> in stock right now.
+Check the alternatives below - some are available near you.</div>
+{% endif %}
+<div class="results">
+  {% for a in alternatives %}
+  <div class="row-card">
+    <div>
+      <a class="medname" href="/medicine/{{ a.id }}{% if lat %}?lat={{ lat }}&lon={{ lon }}{% endif %}">{{ a.brand_name }}</a>
+      <span class="badge {{ 'green' if a.match == 'Same molecule' else 'blue' }}">{{ a.match }}</span>
+      {% if a.near_available %}<span class="badge green">Available near you</span>{% endif %}
+      <p class="muted">{{ a.generic_name }} &middot; {{ a.strength }} &middot; {{ a.manufacturer }}</p>
+    </div>
+    <div class="pricebox">
+      <span class="price">Rs. {{ '%.0f'|format(a.reference_price) }}</span>
+      <span class="muted small">
+        {% if a.available_count %}In stock at {{ a.available_count }} store(s)
+          {% if a.nearest_km is not none %}&middot; nearest {{ a.nearest_km }} km{% endif %}
+          {% if a.min_price %}&middot; from Rs. {{ '%.0f'|format(a.min_price) }}{% endif %}
+        {% else %}No stock right now{% endif %}
+      </span>
+      <a class="btn btn-primary small" href="/medicine/{{ a.id }}{% if lat %}?lat={{ lat }}&lon={{ lon }}{% endif %}">View</a>
+    </div>
+  </div>
+  {% else %}
+  <p class="empty">No alternatives listed for this medicine.</p>
+  {% endfor %}
+</div>
+<a class="btn btn-outline" href="/nearby?medicine_id={{ med.id }}{% if lat is not none %}&lat={{ lat }}&lon={{ lon }}{% endif %}">📍 Find on map</a>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function setMyLocation() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      const lat = pos.coords.latitude, lon = pos.coords.longitude;
+      localStorage.setItem('dawa_lat', lat); localStorage.setItem('dawa_lon', lon);
+      location.href = '/medicine/{{ med.id }}?lat=' + lat + '&lon=' + lon;
+    }, function () {
+      alert('Location permission denied - use the Nearby Map to set your position by clicking.');
+      location.href = '/nearby?medicine_id={{ med.id }}';
+    });
+  } else { location.href = '/nearby?medicine_id={{ med.id }}'; }
+}
+</script>
+{% endblock %}

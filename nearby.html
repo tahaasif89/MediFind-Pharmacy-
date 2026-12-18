@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}Nearby Pharmacies{% endblock %}
+{% block content %}
+<h2>Nearby Pharmacies (Map)</h2>
+<p class="muted">Set your location: press <b>&#128205; Use my location</b> (browser asks permission) or simply
+<b>click anywhere on the map</b>. The circle is your radius (default 2 km). Choose a medicine to see
+which pharmacy has it <b>or which pharmacy has its alternative</b>.</p>
+
+<div class="stockform">
+  <select id="medSel">
+    <option value="">-- no medicine selected (show all pharmacies) --</option>
+    {% for m in meds %}<option value="{{ m.id }}">{{ m.brand_name }} ({{ m.strength }})</option>{% endfor %}
+  </select>
+  <select id="radSel">
+    <option value="2" selected>2 km radius (default)</option>
+    <option value="1">1 km radius</option>
+    <option value="3">3 km radius</option>
+    <option value="5">5 km radius</option>
+  </select>
+  <button id="locBtn" class="btn btn-primary">&#128205; Use my location</button>
+</div>
+
+<div id="map" style="height:430px;border-radius:10px;border:1px solid #dbe3ee;"></div>
+<p class="muted small">Map tiles: OpenStreetMap (needs internet). The pharmacy list below works even without map tiles.</p>
+
+<h3>Pharmacies inside the radius <span class="muted small">(live from /api/pharmacies/near)</span></h3>
+<div id="plist"></div>
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const DEFAULTS = { lat: 31.5346, lon: 74.3289 };   // Gulberg Lahore (demo center)
+let lat = DEFAULTS.lat, lon = DEFAULTS.lon, radius = 1;
+let map, marker, circle;
+const medSel = document.getElementById('medSel');
+const radSel = document.getElementById('radSel');
+const plist  = document.getElementById('plist');
+
+function readParams() {
+  const p = new URLSearchParams(location.search);
+  if (p.get('lat'))  lat = parseFloat(p.get('lat'));
+  if (p.get('lon'))  lon = parseFloat(p.get('lon'));
+  if (p.get('radius')) radius = parseFloat(p.get('radius'));
+  if (p.get('medicine_id')) medSel.value = p.get('medicine_id');
+  radSel.value = String(radius);
+}
+function setUrl() {
+  const p = new URLSearchParams({ lat: lat, lon: lon, radius: radius });
+  if (medSel.value) p.set('medicine_id', medSel.value);
+  history.replaceState(null, '', '/nearby?' + p.toString());
+}
+function initMap() {
+  map = L.map('map').setView([lat, lon], 15);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+  map.on('click', function (e) {
+    lat = e.latlng.lat; lon = e.latlng.lng;
+    drawUser(); setUrl(); load();
+  });
+}
+function drawUser() {
+  if (marker) map.removeLayer(marker);
+  if (circle) map.removeLayer(circle);
+  marker = L.marker([lat, lon]).addTo(map);
+  circle = L.circle([lat, lon], { radius: radius * 1000, color: '#0e7490', fillOpacity: 0.08 }).addTo(map);
+  map.setView([lat, lon], 15);
+}
+function popupHtml(p) {
+  let h = '<b>' + p.name + '</b><br>' + p.area + ', ' + p.city + '<br>' +
+          p.distance_km + ' km away<br>Medicines in stock: ' + p.medicines_in_stock;
+  if (p.has_medicine === true) {
+    h += '<br><b style="color:#059669">&#10003; Has your medicine - Rs. ' + p.price + '</b> (' + p.qty + ' pcs)';
+  } else if (p.alternatives_here && p.alternatives_here.length) {
+    h += '<br><b style="color:#d97706">Has alternatives:</b> ' + p.alternatives_here.join(', ');
+  }
+  return h;
+}
+function badgeHtml(p) {
+  if (p.has_medicine === true) return '<span class="badge green">HAS MEDICINE &middot; Rs. ' + p.price + '</span>';
+  if (p.alternatives_here && p.alternatives_here.length)
+    return '<span class="badge yellow">Alternatives: ' + p.alternatives_here.join(', ') + '</span>';
+  return '';
+}
+async function load() {
+  const mid = medSel.value;
+  let url = '/api/pharmacies/near?lat=' + lat + '&lon=' + lon + '&radius_km=' + radius;
+  if (mid) url += '&medicine_id=' + mid;
+  const data = await (await fetch(url)).json();
+
+  map.eachLayer(function (l) { if (l instanceof L.CircleMarker) map.removeLayer(l); });
+  plist.innerHTML = '';
+  (data.pharmacies || []).forEach(function (p) {
+    const color = p.has_medicine === true ? '#059669'
+                 : (p.alternatives_here && p.alternatives_here.length ? '#d97706' : '#0b3d6d');
+    L.circleMarker([p.lat, p.lon], { radius: 9, color: color, fillColor: color, fillOpacity: 0.85 })
+      .addTo(map).bindPopup(popupHtml(p));
+    const row = document.createElement('div');
+    row.className = 'row-card';
+    row.innerHTML =
+      '<div><b>' + p.name + '</b> <span class="badge grey">' + p.distance_km + ' km</span>' +
+      '<p class="muted">' + p.area + ', ' + p.city + ' &middot; ' + p.phone + ' &middot; ' + p.open_hours + '</p></div>' +
+      '<div class="pricebox"><span class="muted small">' + p.medicines_in_stock + ' medicines in stock</span>' +
+      badgeHtml(p) + '</div>';
+    plist.appendChild(row);
+  });
+  if (!data.pharmacies || !data.pharmacies.length) {
+    plist.innerHTML = '<p class="empty">No pharmacy found within this radius. Increase the radius or move the pin.</p>';
+  }
+}
+document.getElementById('locBtn').addEventListener('click', function () {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      lat = pos.coords.latitude; lon = pos.coords.longitude;
+      drawUser(); setUrl(); load();
+    }, function () {
+      alert('Location permission denied - click on the map to set your position manually.');
+    });
+  } else {
+    alert('Geolocation not supported - click on the map instead.');
+  }
+});
+medSel.addEventListener('change', function () { setUrl(); load(); });
+radSel.addEventListener('change', function () { radius = parseFloat(radSel.value); drawUser(); setUrl(); load(); });
+
+readParams(); initMap(); drawUser(); load();
+</script>
+{% endblock %}

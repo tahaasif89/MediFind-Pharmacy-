@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="cards">
+  <div class="card"><span class="num">{{ stats.medicines }}</span><span>Medicines</span></div>
+  <div class="card"><span class="num">{{ stats.pharmacies }}</span><span>Partner Pharmacies</span></div>
+  <div class="card"><span class="num">{{ stats.listings }}</span><span>Live listings</span></div>
+  <div class="card warn"><span class="num">{{ stats.overcharged }}</span><span>Overcharge flags</span></div>
+</section>
+
+<section class="locbox">
+  <div class="loc-head">
+    <h2>📍 Find pharmacies around you</h2>
+    <p class="muted">Turn on live location - we show every partner pharmacy within a <b>2 km radius</b> of your home, with distance. Works from any city in Pakistan.</p>
+  </div>
+  <div class="loc-actions">
+    <button id="locBtn" class="btn btn-primary">🛰️ Use my live location</button>
+    <span id="locStatus" class="muted small">Location not set yet</span>
+  </div>
+  <div id="nearList" class="nearlist"></div>
+</section>
+
+<section class="searchbox">
+  <h2>🔍 Search your medicine</h2>
+  <form method="get" action="/" class="searchform" id="searchform">
+    <input type="hidden" name="lat" id="latField">
+    <input type="hidden" name="lon" id="lonField">
+    <input type="text" name="q" value="{{ q }}" placeholder="e.g. Panadol, Glucophage, Insulin, Arinac..." required>
+    <button class="btn btn-primary">Search</button>
+  </form>
+  <p class="muted small">Search by brand OR generic molecule. With location on, every result also shows the <b>nearest stocked store</b> (KNN).</p>
+</section>
+
+{% if results %}
+<section class="results">
+  {% for m in results %}
+  <div class="row-card">
+    <div>
+      <a class="medname" href="/medicine/{{ m.id }}{% if lat %}?lat={{ lat }}&lon={{ lon }}{% endif %}">{{ m.brand_name }}</a>
+      <span class="badge grey">{{ m.strength }}</span>
+      <span class="badge grey">{{ m.dosage_form }}</span>
+      {% if m.prescription_required == 'Yes' %}<span class="badge yellow">Rx required</span>{% endif %}
+      <p class="muted">{{ m.generic_name }} &middot; {{ m.manufacturer }} &middot; {{ m.indication }}</p>
+    </div>
+    <div class="pricebox">
+      <span class="price">Rs. {{ '%.0f'|format(m.reference_price) }}</span>
+      <span class="muted small">reference / strip</span>
+      {% if nearest_map and m.id in nearest_map %}
+        {% set nm = nearest_map[m.id] %}
+        <span class="badge green">🎯 Nearest: {{ nm.store }} ({{ nm.distance_km }} km)</span>
+        {% if nm.price %}<span class="muted small">Rs. {{ '%.0f'|format(nm.price) }} there</span>{% endif %}
+      {% endif %}
+      <a class="btn btn-primary small" href="/medicine/{{ m.id }}{% if lat %}?lat={{ lat }}&lon={{ lon }}{% endif %}">Check stores</a>
+    </div>
+  </div>
+  {% endfor %}
+</section>
+<div class="pager">
+  {% if page_no > 1 %}<a class="btn btn-outline small" href="/?q={{ q }}&page_no={{ page_no - 1 }}{% if lat %}&lat={{ lat }}&lon={{ lon }}{% endif %}">&laquo; Prev</a>{% endif %}
+  <span class="muted">Page {{ page_no }} / {{ ((total + 9) // 10) if total else 1 }}</span>
+  {% if page_no < ((total + 9) // 10) %}<a class="btn btn-outline small" href="/?q={{ q }}&page_no={{ page_no + 1 }}{% if lat %}&lat={{ lat }}&lon={{ lon }}{% endif %}">Next &raquo;</a>{% endif %}
+</div>
+{% elif q %}
+<p class="empty">No medicine matched your search. Try the generic name (e.g. "paracetamol").</p>
+{% endif %}
+
+<section class="infopanel">
+  <h3>What this system does</h3>
+  <ul>
+    <li><b>Live location + 2 km radius</b> - see every partner pharmacy near your home with real distance.</li>
+    <li><b>KNN store finder</b> - the nearest stores that actually have YOUR medicine in stock, ranked by machine-learning model (sklearn NearestNeighbors).</li>
+    <li><b>AI fair-price check</b> - a regression model flags pharmacies selling above the market rate before you buy.</li>
+    <li><b>Doctor-style dosage guide</b> - how many times a day, how much, before/after food, and when to see a doctor.</li>
+    <li><b>Alternatives</b> - same molecule / same purpose medicines available near you.</li>
+    <li><b>Shortage forecast</b> - AI predicts which medicines will run out soon (critical = 7 days or less).</li>
+    <li><b>API-first (FastAPI)</b> - the same JSON API can power a mobile app or WhatsApp bot. Docs at <a href="/docs">/docs</a>.</li>
+  </ul>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const latField = document.getElementById('latField');
+const lonField = document.getElementById('lonField');
+const statusEl = document.getElementById('locStatus');
+const listEl = document.getElementById('nearList');
+
+function savePos(lat, lon) {
+  localStorage.setItem('dawa_lat', lat);
+  localStorage.setItem('dawa_lon', lon);
+  latField.value = lat; lonField.value = lon;
+  loadNear(lat, lon);
+}
+function loadNear(lat, lon) {
+  statusEl.innerHTML = '📍 Location set (' + (+lat).toFixed(2) + ', ' + (+lon).toFixed(2) + ')';
+  listEl.innerHTML = '<p class="muted small">Loading nearby pharmacies (2 km radius)...</p>';
+  fetch('/api/pharmacies/near?lat=' + lat + '&lon=' + lon + '&radius_km=2')
+    .then(r => r.json())
+    .then(d => {
+      if (!d.pharmacies.length) {
+        listEl.innerHTML = '<p class="empty">No partner pharmacy within 2 km - try the <a href="/nearby">Nearby Map</a> with a bigger radius.</p>';
+        return;
+      }
+      let h = '<p class="muted small"><b>' + d.count + ' pharmacy(ies) within 2 km of you:</b></p>';
+      d.pharmacies.forEach(p => {
+        h += '<div class="row-card mini"><div><b>' + p.name + '</b>' +
+             (p.delivery_available ? ' <span class="badge blue">Home delivery</span>' : '') +
+             '<p class="muted">' + p.area + ' · ' + p.phone + '</p></div>' +
+             '<div class="pricebox"><span class="badge green">' + p.distance_km + ' km away</span>' +
+             '<span class="muted small">' + p.medicines_in_stock + ' medicines in stock</span></div></div>';
+      });
+      listEl.innerHTML = h;
+    })
+    .catch(() => { listEl.innerHTML = ''; });
+}
+document.getElementById('locBtn').addEventListener('click', function () {
+  if (!navigator.geolocation) { alert('Geolocation not supported - use the Nearby Map.'); return; }
+  statusEl.innerHTML = '⏳ Getting your location...';
+  navigator.geolocation.getCurrentPosition(
+    pos => savePos(pos.coords.latitude, pos.coords.longitude),
+    () => { statusEl.innerHTML = '❌ Permission denied - location sehati ke sath dobara koshish karen ya map use karen.'; });
+});
+// restore saved location
+const sLat = localStorage.getItem('dawa_lat'), sLon = localStorage.getItem('dawa_lon');
+if (sLat && sLon) { savePos(sLat, sLon); }
+// keep location when the user searches
+document.getElementById('searchform').addEventListener('submit', function () {
+  if (sLat && sLon && !latField.value) { latField.value = sLat; lonField.value = sLon; }
+});
+</script>
+{% endblock %}
